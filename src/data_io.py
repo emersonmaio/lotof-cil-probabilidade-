@@ -35,7 +35,8 @@ def load_history(path):
             raise ValueError("Cabeçalho ausente: a primeira coluna deve ser 'Concurso'.")
         for line_no, row in enumerate(reader, start=2):
             if not row or not row[0].strip():
-                continue
+                # linha em branco: recusada, pois desalinharia o hash de prefixo (score_frozen) das linhas físicas
+                raise ValueError("Linha em branco no CSV; remova-a (o histórico deve ser contíguo).")
             if not row[0].strip().isdigit():
                 raise ValueError(f"Linha {line_no}: concurso inválido {row[0]!r}")
             contest = int(row[0])

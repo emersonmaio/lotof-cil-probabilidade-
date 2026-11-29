@@ -90,3 +90,17 @@ def test_loader_rejects_missing_header(tmp_path):
     p.write_text(_row(1, GOOD) + "\n", encoding="utf-8")
     with pytest.raises(ValueError):
         data_io.load_history(str(p))
+
+
+def test_blank_row_is_rejected(tmp_path):
+    import pytest
+    from data_io import load_history
+    src = open("data/lotofacil.csv", encoding="utf-8").read().splitlines(keepends=True)
+    p = tmp_path / "x.csv"
+    p.write_text("".join(src[:5]) + "\n" + "".join(src[5:8]), encoding="utf-8")
+    with pytest.raises(ValueError, match="em branco"):
+        load_history(str(p))
+
+
+def test_freeze_job_is_main_only():
+    assert "github.ref == 'refs/heads/main'" in open(".github/workflows/freeze-portfolio.yml", encoding="utf-8").read()

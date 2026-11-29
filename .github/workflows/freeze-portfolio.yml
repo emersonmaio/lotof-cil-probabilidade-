@@ -24,6 +24,7 @@ concurrency:
 
 jobs:
   freeze:
+    if: github.ref == 'refs/heads/main'   # vale também para execução manual (workflow_dispatch) em outra ref
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
